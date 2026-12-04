@@ -415,7 +415,7 @@ function heatmap(g) {
     const n = typeof v === "number" ? v : 0, op = n / max;
     return el("td", {class: "hm-cell",
       style: `background:color-mix(in srgb, var(--accent) ${Math.round(op * 82)}%, transparent);` +
-             (op > 0.55 ? "color:#fff" : "")}, n ? (g.ent ? ent(n) : fmt(n)) : "",
+             (op > 0.55 ? "color:#fff" : "")}, n ? (g.ent ? ent(n) + "%" : fmt(n, true)) : "",
       (f.ab && f.ab[j - 1]) ? el("small", {class: "abs-hm"}, `${f.ab[j - 1][0]}/${f.ab[j - 1][1]}`) : null);
   })));
   wrap.appendChild(el("table", {class: "hm"}, el("thead", {}, head), el("tbody", {}, body)));
